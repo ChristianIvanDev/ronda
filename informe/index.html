@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ws:; base-uri 'none'; form-action 'none'" />
+    <title>Ronda · ¿Siguen funcionando mis aplicaciones?</title>
+    <meta name="description" content="Cada aplicación de mi portafolio, abierta y usada en navegadores reales: qué funciona, qué falla y qué falta arreglar." />
+    <link rel="icon" href="./icono.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header>
+      <a class="marca" href="./"><img src="./icono.svg" alt="" width="26" height="26" />Ronda</a>
+      <a href="https://github.com/ChristianIvanDev/ronda">Código</a>
+    </header>
+    <main id="contenido"></main>
+    <footer>
+      <p>Las revisiones automáticas encuentran una parte de los problemas de accesibilidad, no todos.
+        <button type="button" class="enlace" id="ver-aviso">Descargo de responsabilidad</button></p>
+    </footer>
+    <dialog id="aviso" closedby="none" aria-labelledby="aviso-titulo">
+      <h2 id="aviso-titulo">Antes de leer el informe</h2>
+      <ul>
+        <li><strong>Es una foto de un momento.</strong> Dice cómo estaban las aplicaciones en la fecha indicada; pudieron cambiar después.</li>
+        <li><strong>Puede equivocarse.</strong> Que una prueba pase no garantiza que la aplicación no tenga errores, ni que cumpla una norma de accesibilidad.</li>
+        <li><strong>Se ofrece tal cual, sin garantía.</strong> El autor no responde por decisiones tomadas con base en estos resultados.</li>
+      </ul>
+      <label><input type="checkbox" id="casilla" /> <span>Entiendo que los resultados pueden no coincidir con la realidad.</span></label>
+      <button type="button" id="aceptar" disabled>Acepto y continúo</button>
+    </dialog>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

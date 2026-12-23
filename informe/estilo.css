@@ -1,0 +1,49 @@
+:root { --papel: #f4f6f3; --hoja: #fff; --tinta: #17251f; --suave: #52625a; --raya: #d5ddd7; --verde: #17603d; --verde-f: #dff0e5; --ambar: #7a4a05; --ambar-f: #fbecd0; --rojo: #9c2318; --rojo-f: #fbe1dd; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 1.0625rem/1.6 'Instrument Sans Variable', system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+header { display: flex; justify-content: space-between; align-items: center; padding-block: 1.1rem; }
+a, .enlace { color: var(--verde); text-underline-offset: .2em; }
+.marca { display: flex; gap: .6rem; align-items: center; font-weight: 700; font-size: 1.15rem; color: var(--tinta); text-decoration: none; }
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.08; letter-spacing: -.03em; margin: 2.2rem 0 1rem; text-wrap: balance; max-width: 18ch; }
+h2 { font-size: 1.5rem; letter-spacing: -.015em; margin: 3.2rem 0 .8rem; }
+p { max-width: 66ch; margin: 0 0 .8rem; }
+.entrada { font-size: 1.2rem; }
+.fecha, .nota, figcaption { color: var(--suave); font-size: .95rem; }
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+button { font: inherit; cursor: pointer; }
+.filtros button { border: 1px solid var(--raya); background: var(--hoja); color: var(--tinta); border-radius: 99px; padding: .35rem .95rem; min-height: 2.5rem; }
+.filtros button[aria-pressed='true'] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+ul { list-style: none; margin: 0; padding: 0; }
+.filas { border-top: 1px solid var(--raya); }
+.filas > li { border-bottom: 1px solid var(--raya); }
+summary { display: grid; grid-template-columns: 6.5rem 1fr auto; gap: 1rem; align-items: center; padding: .7rem .25rem; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.nombre { font-weight: 600; font-size: 1.15rem; }
+.sello { justify-self: start; font-size: .875rem; font-weight: 600; border-radius: .35rem; padding: .1rem .55rem; }
+.sello.bien { color: var(--verde); background: var(--verde-f); }
+.sello.pendiente { color: var(--ambar); background: var(--ambar-f); }
+.sello.falla { color: var(--rojo); background: var(--rojo-f); }
+.detalle { padding: .2rem .25rem 1.4rem; }
+.hallazgos li { padding: .5rem 0; }
+.hallazgos code { display: block; color: var(--suave); font-size: .875rem; overflow-wrap: anywhere; }
+.hallazgos .nuevo strong { color: var(--rojo); }
+.fotos { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; align-items: flex-end; }
+figure { margin: 0; }
+.fotos img { display: block; height: 15rem; max-width: 100%; object-fit: contain; border: 1px solid var(--raya); border-radius: .4rem; background: var(--hoja); }
+.sabotajes { columns: 20rem; column-gap: 2rem; margin-top: 1rem; }
+.sabotajes li { break-inside: avoid; padding: .25rem 0 .25rem 1.7rem; position: relative; }
+.sabotajes li::before { content: '✓'; position: absolute; left: .2rem; color: var(--verde); font-weight: 700; }
+.sabotajes .falla::before { content: '✗'; color: var(--rojo); }
+footer { padding-block: 3rem 2.5rem; color: var(--suave); }
+.enlace { background: none; border: 0; padding: 0; text-decoration: underline; }
+:focus-visible { outline: 3px solid #2f8f5f; outline-offset: 2px; border-radius: .2rem; }
+dialog { border: 0; border-radius: .9rem; padding: 1.6rem; max-width: 34rem; width: calc(100% - 2rem); max-height: calc(100dvh - 2rem); color: var(--tinta); background: var(--hoja); }
+dialog::backdrop { background: rgb(12 28 21 / .62); }
+dialog h2 { margin-top: 0; }
+dialog li { margin-bottom: .7rem; }
+dialog label { display: flex; gap: .7rem; align-items: flex-start; margin: 1.1rem 0; cursor: pointer; }
+dialog input { width: 1.3rem; height: 1.3rem; margin-top: .15rem; flex: none; accent-color: var(--verde); }
+#aceptar { background: var(--verde); color: #fff; border: 0; border-radius: .5rem; padding: .7rem 1.3rem; font-weight: 600; }
+#aceptar:disabled { background: #c9d1cc; color: #45524b; cursor: not-allowed; }
+@media (max-width: 32rem) { summary { grid-template-columns: 5.6rem 1fr; } .nota { grid-column: 2; margin-top: -.6rem; } .nota:empty { display: none; } }
