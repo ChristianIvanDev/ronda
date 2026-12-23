@@ -19,7 +19,8 @@ export default defineConfig({
     { name: 'Chrome en computadora', use: { ...devices['Desktop Chrome'], ...chrome, viewport: { width: 1280, height: 900 } } },
     { name: 'Chrome en teléfono', use: { ...devices['Pixel 7'], ...chrome }, testIgnore: /sabotajes/ },
     // El Firefox de Playwright no arranca en algunos Windows; en GitHub Actions siempre corre.
-    ...(ci || process.env.RONDA_FIREFOX ? [{ name: 'Firefox en computadora', use: { ...devices['Desktop Firefox'] }, testIgnore: /sabotajes/ }] : []),
+    // Allí no hay tarjeta gráfica: sin forzarlo, Firefox niega el 3D que casi cualquier equipo tiene.
+    ...(ci || process.env.RONDA_FIREFOX ? [{ name: 'Firefox en computadora', use: { ...devices['Desktop Firefox'], launchOptions: { firefoxUserPrefs: { 'webgl.force-enabled': true } } }, testIgnore: /sabotajes/ }] : []),
     { name: 'Safari en teléfono', use: { ...devices['iPhone 14'] }, testIgnore: /sabotajes/ },
   ],
 });

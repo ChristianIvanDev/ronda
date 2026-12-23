@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import type { FullConfig, Reporter, Suite, TestCase, TestResult } from '@playwright/test/reporter';
 import { APLICACIONES } from '../aplicaciones.ts';
-import { CONOCIDOS } from './conocidos.ts';
+import { CONOCIDOS, SOLO_EN_FIREFOX } from './conocidos.ts';
 
 const DESTINO = 'informe/public/datos';
 
@@ -46,7 +46,8 @@ export default class Informe implements Reporter {
     const vistas = this.pruebas.filter((p) => p.tipo === 'basicas' && p.hallazgos);
     if (this.pantallas < 3 || this.esperadas !== APLICACIONES.length * 3 && this.esperadas !== APLICACIONES.length * 4 || vistas.length !== this.esperadas) return undefined;
     const sobran = Object.entries(CONOCIDOS).flatMap(([app, reglas]) =>
-      reglas.filter((r) => !vistas.some((p) => p.app === app && p.hallazgos!.some((h) => h.regla === r))).map((r) => `${app}: ${r}`));
+      reglas.filter((r) => !vistas.some((p) => p.app === app && p.hallazgos!.some((h) => h.regla === r))).map((r) => `${app}: ${r}`))
+      .filter((s) => this.pantallas === 4 || !SOLO_EN_FIREFOX.includes(s));
     if (!sobran.length) return undefined;
     console.error(`\nEstos problemas ya no aparecen; quítalos de pruebas/conocidos.ts:\n  ${sobran.join('\n  ')}`);
     return { status: 'failed' as const };

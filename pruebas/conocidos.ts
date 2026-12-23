@@ -18,4 +18,8 @@ export const CONOCIDOS: Record<string, string[]> = {
   esquema: ['a11y:label-content-name-mismatch'],
   demora: ['a11y:label'],
   turno: ['a11y:label-content-name-mismatch'],
+  fraccion: ['a11y:color-contrast'],
 };
+
+/** Solo se ven en Firefox: una ronda sin él no puede saber si ya se arreglaron. */
+export const SOLO_EN_FIREFOX = ['fraccion: a11y:color-contrast'];

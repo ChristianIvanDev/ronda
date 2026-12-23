@@ -28,6 +28,7 @@ Ocho aplicaciones tienen además un recorrido: calcular un crédito, buscar una 
 - 15 de las 30 aplicaciones tenían algún problema de accesibilidad o de tamaño. El más repetido: tablas que se deslizan y no se alcanzan con el teclado.
 - En Tasa, la sección de comisiones se cierra mientras escribes si todo queda en cero.
 - En Folio, el botón de ejemplo no hace nada sin internet, ni lo dice.
+- Firefox encontró dos más: un texto de Fracción queda justo por debajo del contraste mínimo al pasar el ratón, y Estiba se queda en blanco si el equipo no tiene 3D.
 
 Los problemas que siguen publicados están en [`pruebas/conocidos.ts`](pruebas/conocidos.ts). La ronda falla si aparece uno nuevo, y también si uno de la lista ya no aparece: **la lista solo puede encogerse**.
 
