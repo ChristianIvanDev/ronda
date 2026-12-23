@@ -1,0 +1,6 @@
+node_modules/
+informe/dist/
+informe/public/datos/
+test-results/
+borrador/
+*.log
