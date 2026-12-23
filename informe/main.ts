@@ -51,7 +51,7 @@ function pintar(d: Datos) {
   main.append(
     crear('h1', '', titulo),
     crear('p', 'entrada', `Esta ronda las abrió en ${pantallas.length} navegadores, usó ${new Set(recorridos.map((r) => r.titulo)).size} de ellas como lo haría una persona y anotó lo que falta. ${
-      contar(cuantas('pendiente'), 'tiene', 'tienen')} algún problema conocido sin arreglar.`),
+      cuantas('pendiente') ? `${contar(cuantas('pendiente'), 'tiene', 'tienen')} algún problema conocido sin arreglar.` : 'No quedan problemas conocidos sin arreglar.'}`),
     crear('p', 'fecha', `${new Date(d.fecha).toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' })} · tardó ${Math.round(d.ms / 1000)} segundos`),
   );
 

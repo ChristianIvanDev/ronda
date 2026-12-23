@@ -27,13 +27,13 @@ export const RECORRIDOS: Recorrido[] = [
       for (const nombre of ['Financiera en línea', 'Crédito de nómina']) await page.getByRole('button', { name: `Quitar ${nombre}` }).click();
       const oferta = page.getByRole('region', { name: 'Banco' });
       const poner = (campo: string, valor: number) => oferta.getByRole('textbox', { name: campo, exact: true }).fill(String(valor));
-      // Primero el IVA: con las comisiones en cero y el IVA puesto, Tasa cierra esta sección mientras se escribe.
-      await oferta.getByRole('checkbox', { name: /Cobran IVA/ }).uncheck({ force: true });
       await poner('Monto del crédito', monto);
       await poner('Tasa de interés anual', anual);
       await poner('Plazo', meses);
       await poner('Comisión por apertura', 0);
       await poner('Seguro en cada pago', 0);
+      // El IVA al final: con todo en cero, Tasa cerraba esta sección mientras se escribía.
+      await oferta.getByRole('checkbox', { name: /Cobran IVA/ }).uncheck({ force: true });
 
       await expect(page.getByRole('main')).toContainText(pesos(pago));
       await expect(page.getByRole('main')).toContainText(new RegExp(`${cat.toFixed(1).replace('.', '\\.')}\\s?%`));
